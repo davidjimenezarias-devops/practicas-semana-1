@@ -1,0 +1,13 @@
+/*
+Theme Name: Storefront Child
+Template: storefront
+Version: 1.0
+*/
+.lotus-envio-gratis {
+    background-color: #f4f4f4;
+    border-left: 4px solid #111111;
+    color: #111111;
+    padding: 10px 14px;
+    margin: 15px 0;
+    font-size: 14px;
+}
