@@ -9,6 +9,20 @@
         <a href="{{ route('clientes.create') }}" class="btn btn-primary">+ Nuevo Cliente</a>
     </div>
 
+    <form action="{{ route('clientes.index') }}" method="GET" class="row g-2 mb-3">
+        <div class="col">
+            <label for="buscar" class="visually-hidden">Buscar por nombre o empresa</label>
+            <input type="search" name="buscar" id="buscar" class="form-control"
+                   placeholder="Buscar por nombre o empresa" value="{{ $buscar }}">
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-outline-primary">Buscar</button>
+            @if($buscar !== '')
+                <a href="{{ route('clientes.index') }}" class="btn btn-outline-secondary">Limpiar</a>
+            @endif
+        </div>
+    </form>
+
     @if(session('success'))
         <div class="alert alert-success alert-dismissible fade show" role="alert">
             {{ session('success') }}
@@ -47,7 +61,9 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="6" class="text-center">No hay clientes registrados.</td>
+                        <td colspan="6" class="text-center">
+                            {{ $buscar !== '' ? 'No se encontraron clientes.' : 'No hay clientes registrados.' }}
+                        </td>
                     </tr>
                 @endforelse
             </tbody>

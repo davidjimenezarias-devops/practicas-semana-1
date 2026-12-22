@@ -10,15 +10,25 @@ class ClienteController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        /**Ordena los clientes del más reciente al más antiguo para que cuando crees uno
-         * nuevo aparezca el primero arriba, los divide en páginas de 10.
-         * Compact('clientes') crea un paquete (['clientes' =>]) para enviar esa variables al
-         * controlador de la vista index.blade.php
-         */
-        $clientes = Cliente::latest()->paginate(10);
-        return view('clientes.index', compact('clientes'));
+        $validated = $request->validate([
+            'buscar' => ['nullable', 'string', 'max:255'],
+        ]);
+        $buscar = trim($validated['buscar'] ?? '');
+
+        $clientes = Cliente::query()
+            ->when($buscar !== '', function ($query) use ($buscar) {
+                $query->where(function ($query) use ($buscar) {
+                    $query->where('nombre', 'like', "%{$buscar}%")
+                        ->orWhere('empresa', 'like', "%{$buscar}%");
+                });
+            })
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
+
+        return view('clientes.index', compact('clientes', 'buscar'));
     }
 
     /**

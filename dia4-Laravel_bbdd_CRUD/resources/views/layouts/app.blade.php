@@ -20,7 +20,8 @@
             </button>
 
             <div class="collapse navbar-collapse" id="menu">
-                <ul class="navbar-nav ms-auto">
+                <!-- <ul class="navbar-nav ms-auto"> -->
+                <ul class="navbar-nav w-100 align-items-center">
                     <li class="nav-item">
                         <a class="nav-link" href="{{ route('inicio') }}">Inicio</a>
                     </li>
@@ -33,6 +34,28 @@
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('clientes.*') ? 'active' : '' }}" href="{{ route('clientes.index') }}">Clientes</a>
                     </li>
+                    @guest
+                        <!-- <li class="nav-item"> -->
+                        <li class="nav-item ms-lg-auto">
+                            <a class="nav-link" href="{{ route('login') }}">Iniciar sesión</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ route('register') }}">Registrarse</a>
+                        </li>
+                    @else
+                        <li class="nav-item ms-lg-auto me-2">
+                            <form action="{{ route('logout') }}" method="POST" class="d-inline">
+                                @csrf
+                                <button type="submit" class="nav-link btn btn-link">Cerrar sesión</button>
+                            </form>
+                        </li>
+                        <!-- <li class="nav-item ms-auto"> -->
+                        <li class="nav-item d-block py-2">
+                            <span class="navbar-text text-white ">
+                                {{ auth()->user()->name }} ({{ auth()->user()->email }})
+                            </span>
+                        </li>
+                    @endguest
                 </ul>
             </div>
         </div>
